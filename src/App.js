@@ -1,25 +1,46 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useCallback } from "react"
+import HomePage from "./components/HomePage"
+import { PRODUCT_MOCK } from "./utils/config"
+import "./App.css"
+import "./index.css"
+import { ProductDetailsScreen } from "./components/ProductDetails"
 
-function App() {
+const App = () => {
+  const [currentPage, setCurrentPage] = useState(0)
+  const [selectedProduct, setSelectedProduct] = useState(PRODUCT_MOCK)
+  const [cartItemCount, setCartItemCount] = useState(0)
+
+  const handleProductSelect = (product) => {
+    setSelectedProduct(product)
+    setCurrentPage(1)
+  }
+
+  const handleBack = () => {
+    setCurrentPage(0)
+  }
+
+  const handleAddToCart = useCallback((count) => {
+    setCartItemCount((prev) => prev + count)
+    console.log(`${count} produs(e) adăugat(e) în coș.`)
+  }, [])
+
+  if (currentPage === 1) {
+    return (
+      <ProductDetailsScreen
+        product={selectedProduct}
+        onBack={handleBack}
+        onAddToCart={handleAddToCart}
+        cartItemCount={cartItemCount}
+      />
+    )
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <HomePage
+      onProductSelect={handleProductSelect}
+      cartItemCount={cartItemCount}
+    />
+  )
 }
 
-export default App;
+export default App
