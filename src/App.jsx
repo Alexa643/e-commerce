@@ -1,7 +1,7 @@
 import React, { useState } from "react"
-import HomePage from "../src/components/HomePage.jsx"
-import ProductDetailsScreen from "../src/components/ProductDetails.jsx"
-import CartScreen from "../src/components/CartScreen.jsx"
+import HomePage from "./components/HomePage.jsx"
+import ProductDetailsScreen from "./components/ProductDetails.jsx"
+import CartScreen from "./components/CartScreen.jsx"
 
 const App = () => {
   const [currentScreen, setCurrentScreen] = useState("home")
