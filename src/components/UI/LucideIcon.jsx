@@ -1,4 +1,3 @@
-// src/components/UI/LucideIcon.js
 import React from "react"
 
 // ✅ Model Gemini

@@ -1,28 +1,37 @@
 import React, { useState, useCallback } from "react"
+// Asumând că aceste importuri sunt corecte în structura ta de proiect:
 import { Colors } from "../utils/config"
 import { LucideIcon, makeApiCall } from "./UI/LucideIcon"
 
-export const ProductDetailsScreen = ({
+// Componenta de Detalii Produs
+const ProductDetailsScreen = ({
   product,
   onBack,
   onAddToCart,
   cartItemCount,
 }) => {
+  // --- State-urile Inițiale ---
+  // Selectează mărimea din mijloc sau prima disponibilă
   const initialSize = product?.sizes?.[2] || product?.sizes?.[0] || "N/A"
+  // Selectează prima culoare disponibilă
   const initialColor = product?.colors?.[0] || "#000000"
 
+  // --- State-urile Componentei ---
   const [selectedSize, setSelectedSize] = useState(initialSize)
   const [selectedColor, setSelectedColor] = useState(initialColor)
   const [isFavorite, setIsFavorite] = useState(false)
   const [outfitIdea, setOutfitIdea] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
 
+  // --- Funcție de Generare a Ținutei (AI) ---
   const generateOutfitIdea = useCallback(async () => {
     setIsLoading(true)
     setOutfitIdea(null)
 
+    // Creează interogarea pentru modelul AI
     const userQuery = `Generate a stylish outfit suggestion for an urban setting based on this product: ${product.name} in ${product.colorNames[selectedColor]} color. Price: $${product.price}. Provide one occasion, one vibe, and three specific clothing/accessory items.`
 
+    // Structura Payload-ului (pentru makeApiCall) - Folosește Schema JSON
     const payload = {
       contents: [{ parts: [{ text: userQuery }] }],
       systemInstruction: {
@@ -52,32 +61,45 @@ export const ProductDetailsScreen = ({
       },
     }
 
-    const result = await makeApiCall(payload)
+    try {
+      // Execută apelul către API-ul AI
+      const result = await makeApiCall(payload)
 
-    if (result && typeof result === "object" && result.occasion) {
-      setOutfitIdea(result)
-    } else {
+      if (result && typeof result === "object" && result.occasion) {
+        setOutfitIdea(result)
+      } else {
+        // Fallback în caz de eroare la parsarea răspunsului
+        setOutfitIdea({
+          occasion: "Eroare",
+          vibe: "Nu am putut genera sugestia.",
+          items: ["Încearcă din nou."],
+        })
+      }
+    } catch (error) {
+      // Fallback în caz de eroare de rețea/API
+      console.error("API Call failed:", error)
       setOutfitIdea({
-        occasion: "Eroare",
-        vibe: "Nu am putut genera sugestia.",
-        items: ["Încearcă din nou."],
+        occasion: "Eroare de Rețea",
+        vibe: "A apărut o eroare la conexiune.",
+        items: ["Verifică-ți rețeaua."],
       })
     }
 
     setIsLoading(false)
-  }, [product, selectedColor])
+  }, [product, selectedColor]) // Dependențele pentru useCallback
 
-  if (!product) {
+  // --- Afișare Stare de Încărcare Inițială ---
+  if (!product)
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-950 text-white">
+      <div className="min-h-screen flex items-center justify-center bg-gray-950 text-white font-sans">
         <p>Se încarcă detaliile produsului...</p>
       </div>
     )
-  }
 
+  // --- Render (JSX) ---
   return (
-    <div className="min-h-screen pb-20 bg-gray-950 text-white font-sans">
-      {/* HEADER */}
+    <div className="min-h-screen pb-24 bg-gray-950 text-white font-sans">
+      {/* Header (Antet Fix) */}
       <header className="sticky top-0 z-10 flex items-center justify-between p-4 bg-gray-950 border-b border-gray-800">
         <button
           onClick={onBack}
@@ -87,6 +109,7 @@ export const ProductDetailsScreen = ({
         </button>
         <h1 className="text-xl font-bold">{product.name}</h1>
         <div className="flex items-center space-x-3">
+          {/* Buton Favorite */}
           <button
             onClick={() => setIsFavorite(!isFavorite)}
             className={`p-2 rounded-full transition-colors ${
@@ -97,7 +120,8 @@ export const ProductDetailsScreen = ({
           >
             <LucideIcon name="Heart" size={20} />
           </button>
-          <div className="relative">
+          {/* Icon Coș + Counter */}
+          <div className="relative p-2">
             <LucideIcon name="ShoppingBag" size={20} />
             {cartItemCount > 0 && (
               <span className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
@@ -108,22 +132,23 @@ export const ProductDetailsScreen = ({
         </div>
       </header>
 
-      {/* IMAGINE */}
+      {/* Corpul Principal al Paginii */}
       <div className="p-4 pt-0">
+        {/* Imagine Produs */}
         <div className="relative mb-6 rounded-xl overflow-hidden bg-gray-800 shadow-lg">
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-auto max-h-80 object-cover"
+            className="w-full h-auto max-h-96 object-cover"
             onError={(e) => {
               e.target.onerror = null
               e.target.src =
-                "https://placehold.co/400x300/8A2BE2/FFFFFF?text=Produs+Indisponibil"
+                "https://placehold.co/400x300/8A2BE2/FFFFFF?text=Imagine+Lipsa"
             }}
           />
         </div>
 
-        {/* DETALII PRODUS */}
+        {/* Detalii Preț și Rating */}
         <div className="mb-6 border-b border-gray-800 pb-4">
           <h2 className="text-xs font-semibold uppercase text-gray-400">
             {product.brand}
@@ -147,7 +172,7 @@ export const ProductDetailsScreen = ({
           </div>
         </div>
 
-        {/* SELECTARE MARIME */}
+        {/* Selector Mărime */}
         <h4 className="text-lg font-bold text-white mb-3">Mărime (US)</h4>
         <div className="flex flex-wrap gap-3 mb-6">
           {product.sizes.map((size) => (
@@ -165,7 +190,7 @@ export const ProductDetailsScreen = ({
           ))}
         </div>
 
-        {/* SELECTARE CULOARE */}
+        {/* Selector Culoare */}
         <h4 className="text-lg font-bold text-white mb-3">
           Culoare:{" "}
           <span className="text-gray-400">
@@ -187,7 +212,7 @@ export const ProductDetailsScreen = ({
           ))}
         </div>
 
-        {/* DESCRIERE */}
+        {/* Descriere Produs */}
         <div className="mb-6">
           <h4 className="text-lg font-bold text-white mb-2">
             Descriere Produs
@@ -197,7 +222,7 @@ export const ProductDetailsScreen = ({
           </p>
         </div>
 
-        {/* OUTFIT AI */}
+        {/* Secțiune Sugestie Ținută AI */}
         <div className="mb-6 p-4 bg-gray-800 rounded-xl shadow-inner">
           <h4 className="text-lg font-bold text-white flex items-center mb-3">
             <LucideIcon
@@ -207,23 +232,24 @@ export const ProductDetailsScreen = ({
             />
             Sugestie de ținută AI
           </h4>
-
+          {/* Buton Generare */}
           <button
             onClick={generateOutfitIdea}
             disabled={isLoading}
             className={`w-full py-3 rounded-xl text-lg font-bold transition-all ${
               isLoading
-                ? "bg-gray-600 text-gray-400"
+                ? "bg-gray-600 text-gray-400 cursor-not-allowed"
                 : "bg-purple-600 hover:bg-purple-700 text-white"
             }`}
           >
             {isLoading ? "Generare..." : "✨ Generează O Idee de Ținută"}
           </button>
 
+          {/* Afișare Rezultat AI */}
           {outfitIdea && (
             <div className="mt-4 p-4 bg-gray-900 border border-purple-700 rounded-lg">
               <p className="text-sm text-gray-300 italic mb-2">
-                Generez ținuta pentru pantoful <b>{product.name}</b> în culoarea{" "}
+                Generez ținuta pentru <b>{product.name}</b> în culoarea{" "}
                 <b>{product.colorNames[selectedColor]}</b>:
               </p>
               <p className="text-white font-semibold mb-1">
@@ -240,7 +266,9 @@ export const ProductDetailsScreen = ({
               </p>
               <ul className="list-disc list-inside text-sm text-gray-300">
                 {outfitIdea.items.map((item, index) => (
-                  <li key={index}>{item}</li>
+                  <li key={index} className="pl-1">
+                    {item}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -248,10 +276,17 @@ export const ProductDetailsScreen = ({
         </div>
       </div>
 
-      {/* FOOTER */}
+      {/* Footer (Bară Add to Cart Fixă) */}
       <footer className="fixed bottom-0 left-0 right-0 p-4 bg-gray-950 border-t border-gray-800 shadow-2xl">
         <button
-          onClick={() => onAddToCart(1)}
+          onClick={() =>
+            onAddToCart({
+              id: product.id,
+              size: selectedSize,
+              color: selectedColor,
+              quantity: 1,
+            })
+          }
           className="w-full py-3 rounded-full text-lg font-extrabold text-white transition-colors"
           style={{ backgroundColor: Colors.primary }}
         >
