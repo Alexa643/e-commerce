@@ -289,11 +289,11 @@ const HomePage = ({ onProductSelect = () => {}, cartItemCount = 0 }) => {
   }, [])
 
   return (
-    <div className="min-h-screen pb-20 bg-gray-950 text-white font-sans">
+    <div className="min-h-screen pb-28 bg-gray-950 text-white font-sans">
       <header className="sticky top-0 z-20 p-4 bg-gray-950/95 backdrop-blur-sm border-b border-gray-800 shadow-lg">
         <div className="flex justify-between items-center mb-4">
           <h1
-            className="text-4xl font-black tracking-wider"
+            className="text-3xl sm:text-4xl font-black tracking-wider"
             style={{ color: Colors.primary }}
           >
             SNKR
@@ -322,55 +322,59 @@ const HomePage = ({ onProductSelect = () => {}, cartItemCount = 0 }) => {
         </div>
       </header>
 
-      <main className="p-4">
-        <TrendAnalysisCard
-          trendAnalysis={trendAnalysis}
-          onGenerate={generateTrendAnalysis}
-          loading={isLoading}
-        />
+      <main className="px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl">
+          <TrendAnalysisCard
+            trendAnalysis={trendAnalysis}
+            onGenerate={generateTrendAnalysis}
+            loading={isLoading}
+          />
 
-        <h2 className="text-2xl font-bold text-white mb-4 mt-6">
-          Categorii Populare
-        </h2>
-        <div className="flex overflow-x-auto pb-4 space-x-3 hide-scrollbar">
-          <CategoryPill name="Lifestyle" isActive={true} />
-          <CategoryPill name="Running" />
-          <CategoryPill name="Basketball" />
-          <CategoryPill name="Classic" />
-          <CategoryPill name="Limited" />
-          <CategoryPill name="Vintage" />
-        </div>
+          <h2 className="text-2xl font-bold text-white mb-4 mt-6">
+            Categorii Populare
+          </h2>
+          <div className="flex overflow-x-auto pb-4 space-x-3 hide-scrollbar">
+            <CategoryPill name="Lifestyle" isActive={true} />
+            <CategoryPill name="Running" />
+            <CategoryPill name="Basketball" />
+            <CategoryPill name="Classic" />
+            <CategoryPill name="Limited" />
+            <CategoryPill name="Vintage" />
+          </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4 flex justify-between items-center">
-          Vânzări Limitate
-          <span className="text-sm font-semibold text-purple-400 cursor-pointer hover:underline">
-            Vezi Tot{" "}
-            <LucideIcon
-              name="ChevronRight"
-              size={14}
-              className="inline-block"
-            />
-          </span>
-        </h2>
-        <div className="flex overflow-x-auto pb-4 space-x-4 hide-scrollbar">
-          {MOCK_PRODUCTS.map((p) => (
-            <FlashSaleItem
-              key={p.id}
-              product={p}
-              onProductSelect={onProductSelect}
-            />
-          ))}
-        </div>
+          <h2 className="text-2xl font-bold text-white mt-8 mb-4 flex justify-between items-center">
+            Vânzări Limitate
+            <span className="text-sm font-semibold text-purple-400 cursor-pointer hover:underline">
+              Vezi Tot{" "}
+              <LucideIcon
+                name="ChevronRight"
+                size={14}
+                className="inline-block"
+              />
+            </span>
+          </h2>
+          <div className="flex overflow-x-auto pb-4 space-x-4 hide-scrollbar">
+            {MOCK_PRODUCTS.map((p) => (
+              <FlashSaleItem
+                key={p.id}
+                product={p}
+                onProductSelect={onProductSelect}
+              />
+            ))}
+          </div>
 
-        <h2 className="text-2xl font-bold text-white mt-8 mb-4">Lansări Noi</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-          {MOCK_PRODUCTS.slice(0, 2).map((p) => (
-            <NewDropItem
-              key={p.id}
-              product={p}
-              onProductSelect={onProductSelect}
-            />
-          ))}
+          <h2 className="text-2xl font-bold text-white mt-8 mb-4">
+            Lansări Noi
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+            {MOCK_PRODUCTS.slice(0, 2).map((p) => (
+              <NewDropItem
+                key={p.id}
+                product={p}
+                onProductSelect={onProductSelect}
+              />
+            ))}
+          </div>
         </div>
       </main>
 
