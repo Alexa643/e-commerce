@@ -1,29 +1,19 @@
 import React from "react"
 
-const NewDropItem = ({ product, onProductSelect }) => (
+const NewDropItem = ({ product, onClick }) => (
   <div
-    className="bg-gray-800 rounded-lg p-3 mb-3 flex items-center shadow-md cursor-pointer hover:scale-105 transform transition-all"
-    onClick={() => onProductSelect && onProductSelect(product)}
+    className="bg-gray-800 rounded-xl overflow-hidden shadow hover:shadow-lg cursor-pointer transition-all flex flex-col sm:flex-row"
+    onClick={onClick}
   >
-    <div className="w-20 h-20 flex items-center justify-center bg-gray-700 rounded-lg overflow-hidden mr-3">
-      {product.image ? (
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-cover"
-        />
-      ) : (
-        <div className="text-3xl">{product.icon || "👟"}</div>
-      )}
-    </div>
-    <div className="flex-1">
-      <h3 className="text-sm font-semibold text-white truncate">
-        {product.name}{" "}
-        {product.isNew ? (
-          <span className="text-xs text-green-400">(Nou)</span>
-        ) : null}
-      </h3>
-      <p className="text-lg font-bold text-white">${product.price}</p>
+    <img
+      src={product.image}
+      alt={product.name}
+      className="w-full sm:w-40 h-48 object-cover"
+    />
+    <div className="p-3 flex-1">
+      <h3 className="font-semibold">{product.name}</h3>
+      <p className="text-gray-400 text-sm">{product.description}</p>
+      <p className="font-bold mt-2">${product.price}</p>
     </div>
   </div>
 )

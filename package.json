@@ -20,6 +20,7 @@
     "test": "echo \"No tests configured\" && exit 0"
   },
   "dependencies": {
+    "lucide-react": "^0.552.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "web-vitals": "^3.3.1"
