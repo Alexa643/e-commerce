@@ -1,41 +1,32 @@
 import React from "react"
+import { LucideIcon } from "./LucideIcon"
 
 const TrendAnalysisCard = ({
-  title = "Analiză de Trenduri AI",
-  children,
-  onGenerate,
-  loading,
+  title = "Trend Sneakers This Week",
+  description = "Most popular sneakers based on user interest.",
+  onView = () => {},
 }) => {
   return (
-    <div className="bg-gradient-to-r from-purple-800 via-gray-800 to-gray-900 p-4 rounded-2xl mb-6 shadow-2xl border border-gray-700">
-      <div className="flex items-center justify-between">
-        <h3 className="text-lg md:text-xl font-bold text-white flex items-center">
-          <span className="mr-2 text-2xl">✨</span>
-          {title}
-        </h3>
-        <button
-          onClick={onGenerate}
-          disabled={loading}
-          className={`px-3 py-2 rounded-lg text-sm font-semibold transition-all ${
-            loading
-              ? "bg-gray-700 text-gray-400"
-              : "bg-pink-600 hover:bg-pink-700 text-white"
-          }`}
-        >
-          {loading ? "Căutare..." : "Află trenduri"}
-        </button>
-      </div>
-
-      <div className="mt-3">
-        {children ? (
-          <div className="p-3 bg-gray-900 rounded-lg border border-gray-700 text-sm text-gray-200 whitespace-pre-wrap">
-            {children}
-          </div>
-        ) : (
-          <p className="text-sm text-gray-400">
-            Apasă butonul pentru a genera o scurtă analiză de trenduri.
-          </p>
-        )}
+    <div className="bg-gray-900 rounded-xl border border-gray-800 p-4 mb-6 hover:border-purple-500 transition-all">
+      <div className="flex flex-col sm:flex-row items-center gap-4">
+        <div className="w-full sm:w-32 h-32 bg-gray-800 rounded-lg overflow-hidden flex-shrink-0">
+          <img
+            src="https://images.unsplash.com/photo-1606813909770-2e8b124ec1cf?auto=format&fit=crop&w=400&q=80"
+            alt="Trend"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="flex-1">
+          <h3 className="text-white font-bold text-lg">{title}</h3>
+          <p className="text-gray-400 text-sm mt-1">{description}</p>
+          <button
+            onClick={onView}
+            className="mt-3 flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold py-2 px-4 rounded-lg transition-colors"
+          >
+            <LucideIcon name="TrendingUp" size={16} />
+            Vezi detalii
+          </button>
+        </div>
       </div>
     </div>
   )
